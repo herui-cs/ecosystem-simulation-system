@@ -9,6 +9,9 @@
 #define WOLF_H
 
 #include <string>
+#include "../common/position.h"
+
+class Sheep;
 
 class Wolf {
 
@@ -24,11 +27,13 @@ public:
     // 具体实现放在 wolf.cpp
     Wolf(const std::string& wolfName, int wolfAge);                 // const std::string& name 可以理解为只读地引用一个字符串，避免复制字符串
 
-    // 其余普通成员函数
+    // 其余成员函数
     void Move(int dx, int dy);
     void Eat(int food);
+    void Hunt(Sheep& sheep);
     void GrowOlder();
-    void PrintStatus() const;                                       // 常成员函数，const保证这个函数不会修改当前对象
+
+    void PrintStatus() const;                                       // const保证这个函数不会修改当前对象
 
 private:
     std::string name;
@@ -36,8 +41,7 @@ private:
     int age;
     int health;
     int hunger;
-    int x;
-    int y;
+    Position position;
 };
 
 #endif

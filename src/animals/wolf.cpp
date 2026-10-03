@@ -1,6 +1,7 @@
 // 狼类的实现
 
 #include "../../include/animals/wolf.h"
+#include "../../include/animals/sheep.h"
 
 #include <iostream>
 
@@ -11,13 +12,10 @@ Wolf::Wolf(const std::string& wolfName, int wolfAge) {
     age = wolfAge;
     health = 100;
     hunger = 0;
-    x = 0;
-    y = 0;
 }
 
 void Wolf::Move(int dx, int dy) {
-    x += dx;
-    y += dy;
+    position.Move(dx, dy);
     hunger += 5;
 }
 
@@ -26,6 +24,15 @@ void Wolf::Eat(int food) {
     if (hunger < 0) {
         hunger = 0;
     }
+}
+
+void Wolf::Hunt(Sheep& sheep) {
+    if (!sheep.IsAlive()) {
+        return;
+    }
+
+    Eat(sheep.GetNutrition());
+    sheep.BeHunted();
 }
 
 void Wolf::GrowOlder() {
@@ -37,6 +44,10 @@ void Wolf::GrowOlder() {
 }
 
 void Wolf::PrintStatus() const {
+    int x;
+    int y;
+    position.GetPosition(x, y);
+
     std::cout << "Wolf: " << name 
               << '\n'
               << "Age: " << age 
@@ -45,6 +56,6 @@ void Wolf::PrintStatus() const {
               << '\n'
               << "Hunger: " << hunger 
               << '\n'
-              << "Position: (" << x << ", " << y 
+              << "Position: (" << x << ", " << y
               << ")\n";
 }
