@@ -1,61 +1,53 @@
-// 狼类的实现
-
 #include "../../include/animals/wolf.h"
 #include "../../include/animals/sheep.h"
-
+#include "../../include/common/simulation_rules.h"
+#include <cstdlib>
 #include <iostream>
 
-// 成员函数中直接使用类的属性名来访问属性值，具体实现依赖于隐式指针 *this
-Wolf::Wolf(const std::string& wolfName, int wolfAge) {
-    name = wolfName;
-    sex = false;
-    age = wolfAge;
-    health = 100;
-    hunger = 0;
+Wolf::Wolf(const std::string& wolfName, int wolfAge, bool wolfSex, int wolfX, int wolfY)
+    : Animal(wolfName, wolfAge, wolfSex, wolfX, wolfY) {
+    speciesName = "大灰狼";
+    maxAge = SimulationRules::WolfMaxAge;
+    matureAge = SimulationRules::WolfMatureAge;
+    breedInterval = SimulationRules::WolfBreedInterval;
 }
 
-void Wolf::Move(int dx, int dy) {
-    position.Move(dx, dy);
-    hunger += 5;
-}
+bool Wolf::Hunt(Sheep& sheep) {
+    if (!alive || !sheep.IsAlive()) return false;
 
-void Wolf::Eat(int food) {
-    hunger -= food;
-    if (hunger < 0) {
-        hunger = 0;
+    int wolfX, wolfY, sheepX, sheepY;
+    position.GetPosition(wolfX, wolfY);
+    sheep.GetPosition(sheepX, sheepY);
+    Move((sheepX > wolfX) - (sheepX < wolfX),
+         (sheepY > wolfY) - (sheepY < wolfY));
+
+    if (position.DistanceTo(sheep.GetPosition()) > SimulationRules::HuntDistance) return false;
+
+    if (sheep.Escape(position)) {
+        std::cout << sheep.GetName() << " 逃过了 " << name << " 的追捕。\n";
+        return false;
     }
-}
-
-void Wolf::Hunt(Sheep& sheep) {
-    if (!sheep.IsAlive()) {
-        return;
-    }
-
     Eat(sheep.GetNutrition());
     sheep.BeHunted();
+
+    std::cout << name << " 捉到了 " << sheep.GetName() << " 并将其吃掉。\n";
+    return true;
 }
 
-void Wolf::GrowOlder() {
-    age++;
-    hunger += 10;
-    if (hunger > 100) {                 // 过度饥饿会伤害健康
-        health -= 10;       
-    }
+Wolf* Wolf::BreedWith(Wolf& other, const std::string& babyName) {
+    if (!CanBreedWith(other)) return nullptr;
+
+    int x, y;
+    position.GetPosition(x, y);
+    Wolf* baby = new Wolf(babyName, 0, std::rand() % 2 != 0, x, y);
+
+    breedCooldown = breedInterval;
+    other.breedCooldown = other.breedInterval;
+    return baby;
 }
 
 void Wolf::PrintStatus() const {
-    int x;
-    int y;
-    position.GetPosition(x, y);
+    PrintBasicStatus("大灰狼");
 
-    std::cout << "Wolf: " << name 
-              << '\n'
-              << "Age: " << age 
-              << '\n'
-              << "Health: " << health 
-              << '\n'
-              << "Hunger: " << hunger 
-              << '\n'
-              << "Position: (" << x << ", " << y
-              << ")\n";
+    std::cout << '\n';
 }

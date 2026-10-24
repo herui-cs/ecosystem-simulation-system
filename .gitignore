@@ -4,3 +4,5 @@ build/
 *.o
 *.obj
 *.pdb
+*.png
+*.md
