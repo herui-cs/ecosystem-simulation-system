@@ -3,17 +3,17 @@
 
 #include "animal.h"
 
-class Sheep;
-
 class Wolf : public Animal {
 public:
     Wolf(const std::string& wolfName, int wolfAge, bool wolfSex, int wolfX, int wolfY);
 
-    bool Hunt(Sheep& sheep);
+    Species GetSpecies() const override;
+    void Act(Ecosystem& ecosystem) override;
+    bool Forage(Organism& foodTarget) override;
 
-    Wolf* BreedWith(Wolf& other, const std::string& babyName);
+    Wolf* BreedWith(Animal& partner, const std::string& babyName) override;
 
-    void PrintStatus() const;
+    void PrintStatus() const override;
 };
 
 #endif

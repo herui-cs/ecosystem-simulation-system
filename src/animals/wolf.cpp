@@ -1,44 +1,67 @@
 #include "../../include/animals/wolf.h"
 #include "../../include/animals/sheep.h"
+#include "../../include/ecosystem.h"
 #include "../../include/common/simulation_rules.h"
 #include <cstdlib>
 #include <iostream>
 
-Wolf::Wolf(const std::string& wolfName, int wolfAge, bool wolfSex, int wolfX, int wolfY)
-    : Animal(wolfName, wolfAge, wolfSex, wolfX, wolfY) {
-    speciesName = "大灰狼";
-    maxAge = SimulationRules::WolfMaxAge;
-    matureAge = SimulationRules::WolfMatureAge;
-    breedInterval = SimulationRules::WolfBreedInterval;
+namespace {
+int DirectionToward(int from, int to) {
+    const int gridSize = SimulationRules::GridSize;
+    int distance = (to - from + gridSize) % gridSize;
+    if (distance == 0) return 0;
+    return distance <= gridSize / 2 ? 1 : -1;
+}
 }
 
-bool Wolf::Hunt(Sheep& sheep) {
-    if (!alive || !sheep.IsAlive()) return false;
+Wolf::Wolf(const std::string& wolfName, int wolfAge, bool wolfSex, int wolfX, int wolfY)
+    : Animal(wolfName, wolfAge, wolfSex, wolfX, wolfY,
+             SimulationRules::WolfMaxAge, SimulationRules::WolfMatureAge,
+             SimulationRules::WolfBreedInterval) {
+}
 
+bool Wolf::Forage(Organism& foodTarget) {
+    Sheep* targetSheep = dynamic_cast<Sheep*>(&foodTarget);
+    if (!alive || targetSheep == nullptr || !targetSheep->IsAlive()) return false;
+
+    const Position sheepPosition = targetSheep->GetPosition();
     int wolfX, wolfY, sheepX, sheepY;
-    position.GetPosition(wolfX, wolfY);
-    sheep.GetPosition(sheepX, sheepY);
-    Move((sheepX > wolfX) - (sheepX < wolfX),
-         (sheepY > wolfY) - (sheepY < wolfY));
+    position.GetCoordinates(wolfX, wolfY);
+    sheepPosition.GetCoordinates(sheepX, sheepY);
+    Move(DirectionToward(wolfX, sheepX), DirectionToward(wolfY, sheepY));
 
-    if (position.DistanceTo(sheep.GetPosition()) > SimulationRules::HuntDistance) return false;
+    if (position.DistanceTo(sheepPosition) > SimulationRules::HuntDistance) return false;
 
-    if (sheep.Escape(position)) {
-        std::cout << sheep.GetName() << " 逃过了 " << name << " 的追捕。\n";
+    if (targetSheep->Escape(position)) {
+        std::cout << targetSheep->GetName() << " 逃过了 " << name << " 的追捕。\n";
         return false;
     }
-    Eat(sheep.GetNutrition());
-    sheep.BeHunted();
+    Eat(targetSheep->GetNutrition());
+    targetSheep->BeHunted();
 
-    std::cout << name << " 捉到了 " << sheep.GetName() << " 并将其吃掉。\n";
+    std::cout << name << " 捉到了 " << targetSheep->GetName() << " 并将其吃掉。\n";
     return true;
 }
 
-Wolf* Wolf::BreedWith(Wolf& other, const std::string& babyName) {
+Species Wolf::GetSpecies() const {
+    return Species::Wolf;
+}
+
+void Wolf::Act(Ecosystem& ecosystem) {
+    Organism* nearest = ecosystem.FindNearest(position, Species::Sheep);
+    if (nearest != nullptr) Forage(*nearest);
+    else Move(std::rand() % 3 - 1, std::rand() % 3 - 1);
+}
+
+Wolf* Wolf::BreedWith(Animal& partner, const std::string& babyName) {
+    Wolf* wolf = dynamic_cast<Wolf*>(&partner);
+    if (wolf == nullptr) return nullptr;
+
+    Wolf& other = *wolf;
     if (!CanBreedWith(other)) return nullptr;
 
     int x, y;
-    position.GetPosition(x, y);
+    position.GetCoordinates(x, y);
     Wolf* baby = new Wolf(babyName, 0, std::rand() % 2 != 0, x, y);
 
     breedCooldown = breedInterval;
@@ -47,7 +70,7 @@ Wolf* Wolf::BreedWith(Wolf& other, const std::string& babyName) {
 }
 
 void Wolf::PrintStatus() const {
-    PrintBasicStatus("大灰狼");
+    PrintAnimalStatus("大灰狼");
 
     std::cout << '\n';
 }

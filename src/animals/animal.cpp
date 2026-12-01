@@ -4,15 +4,18 @@
 #include <iomanip>
 #include <iostream>
 
-Animal::Animal(const std::string& animalName, int animalAge, bool animalSex, int animalX, int animalY)
-    : breedCooldown(0),
+Animal::Animal(const std::string& animalName, int animalAge, bool animalSex, int animalX, int animalY,
+               int animalMaxAge, int animalMatureAge, int animalBreedInterval)
+    : Organism(animalX, animalY),
+      maxAge(animalMaxAge),
+      matureAge(animalMatureAge),
+      breedInterval(animalBreedInterval),
+      breedCooldown(0),
       name(animalName),
       sex(animalSex),
       age(animalAge),
       health(SimulationRules::MaxHealth),
-      satiety(SimulationRules::MaxSatiety),
-      position(animalX, animalY),
-      alive(true) {
+      satiety(SimulationRules::MaxSatiety) {
 }
 
 void Animal::Move(int dx, int dy) {
@@ -22,11 +25,11 @@ void Animal::Move(int dx, int dy) {
     }
 }
 
-void Animal::Eat(int food) {
-    if (alive && food > 0) satiety += std::min(food, SimulationRules::MaxSatiety - satiety);
+void Animal::Eat(int foodAmount) {
+    if (alive && foodAmount > 0) satiety += std::min(foodAmount, SimulationRules::MaxSatiety - satiety);
 }
 
-void Animal::GrowOlder() {
+void Animal::Grow() {
     if (!alive) return;
 
     ++age;
@@ -35,7 +38,7 @@ void Animal::GrowOlder() {
     if (age >= maxAge) {
         alive = false;
         std::cout << name << " 因年老死亡，死亡时年龄为 " << age << " 个月。\n";
-    } else if (satiety < SimulationRules::StarvationThreshold) { // 过度饥饿会伤害健康
+    } else if (satiety < SimulationRules::StarvationThreshold) {
         health = std::max(0, health - SimulationRules::StarvationDamage);
         std::cout << name << " 因饱腹值过低（当前为 " << satiety
                   << "），健康值减少 " << SimulationRules::StarvationDamage
@@ -47,42 +50,37 @@ void Animal::GrowOlder() {
     }
 }
 
-bool Animal::IsAlive() const {
-    return alive;
+int Animal::GetAge() const {
+    return age;
 }
 
 std::string Animal::GetName() const {
     return name;
 }
 
-const Position& Animal::GetPosition() const {
-    return position;
+int Animal::GetHealth() const {
+    return health;
 }
 
-void Animal::GetPosition(int& animalX, int& animalY) const {
-    position.GetPosition(animalX, animalY);
+int Animal::GetSatiety() const {
+    return satiety;
 }
 
-bool Animal::CanBreedWith(const Animal& other) const {
-    return speciesName == other.speciesName
-           && alive && other.alive
-           && sex != other.sex
-           && age >= matureAge && other.age >= other.matureAge
-           && breedCooldown == 0 && other.breedCooldown == 0
-           && position.DistanceTo(other.position) <= SimulationRules::BreedDistance;
+bool Animal::CanBreedWith(const Animal& otherAnimal) const {
+    return GetSpecies() == otherAnimal.GetSpecies()
+           && alive && otherAnimal.alive
+           && sex != otherAnimal.sex
+           && age >= matureAge && otherAnimal.age >= otherAnimal.matureAge
+           && breedCooldown == 0 && otherAnimal.breedCooldown == 0
+           && position.DistanceTo(otherAnimal.position) <= SimulationRules::BreedDistance;
 }
 
-void Animal::PrintBasicStatus(const std::string& species) const {
-    int x, y;
-    position.GetPosition(x, y);
-
-    std::cout << species << "："
-              << std::left << std::setw(6) << name << std::right
+void Animal::PrintAnimalStatus(const std::string& animalType) const {
+    PrintOrganismStatus(animalType);
+    std::cout << " " << std::left << std::setw(8) << name << std::right
               << " | " << (sex ? "雄" : "雌")
               << " | 年龄：" << std::setw(3) << age << " 月"
               << " | 健康：" << std::setw(3) << health
               << " | 饱腹：" << std::setw(3) << satiety
-              << " | 位置：(" << std::left << std::setw(2) << x << std::right
-              << ", " << std::setw(2) << y
-              << ") | " << (alive ? "存活" : "死亡");
+              << " | " << (alive ? "存活" : "死亡");
 }

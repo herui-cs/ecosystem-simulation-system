@@ -2,43 +2,43 @@
 #define ANIMAL_H
 
 #include <string>
-#include "../common/position.h"
+#include "../organism.h"
 
-class Animal {
+class Ecosystem;
+
+class Animal : public Organism {
 public:
+    void Grow() override;
+    virtual void Act(Ecosystem& ecosystem) = 0;
+    virtual bool Forage(Organism& foodTarget) = 0;
+    virtual Animal* BreedWith(Animal& partner, const std::string& babyName) = 0;
+
     void Move(int dx, int dy);
-    void Eat(int food);
-    void GrowOlder();
+    void Eat(int foodAmount);
 
-    // 外部获取状态
-    bool IsAlive() const;
+    int GetAge() const;
     std::string GetName() const;
-    const Position& GetPosition() const;
-    void GetPosition(int& animalX, int& animalY) const;
+    int GetHealth() const;
+    int GetSatiety() const;
 
-    // 繁殖相关
-    bool CanBreedWith(const Animal& other) const;
+    bool CanBreedWith(const Animal& otherAnimal) const;
 
 protected:
-    Animal(const std::string& animalName, int animalAge, bool animalSex, int animalX, int animalY);
-
-    void PrintBasicStatus(const std::string& species) const;
-
-    // 物种规则
-    std::string speciesName;
     int maxAge;
     int matureAge;
     int breedInterval;
     int breedCooldown;
 
-    // 个体属性
     std::string name;
     bool sex;
     int age;
     int health;
     int satiety;
-    Position position;
-    bool alive;
+
+    Animal(const std::string& animalName, int animalAge, bool animalSex, int animalX, int animalY,
+           int animalMaxAge, int animalMatureAge, int animalBreedInterval);
+
+    void PrintAnimalStatus(const std::string& animalType) const;
 };
 
 #endif

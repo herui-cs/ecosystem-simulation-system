@@ -1,8 +1,8 @@
 build/
 .vscode/
+tests/
 *.exe
 *.o
 *.obj
 *.pdb
 *.png
-*.md

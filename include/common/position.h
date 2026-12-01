@@ -3,15 +3,11 @@
 
 class Position {
 public:
-    Position();
-    Position(int positionX, int positionY);
+    Position(int x, int y);
 
-    void SetPosition(int positionX, int positionY);
-    int DistanceTo(const Position& other) const;
-
+    int DistanceTo(const Position& otherPosition) const;
     void Move(int dx, int dy);
-
-    void GetPosition(int& currentX, int& currentY) const;
+    void GetCoordinates(int& currentX, int& currentY) const;
 
 private:
     int x;

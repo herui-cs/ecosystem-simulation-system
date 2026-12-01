@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1780" viewBox="0 0 2200 1780">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; fill: #111827; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 20px; fill: #475569; }
+      .class-title { font-size: 27px; font-weight: 600; }
+      .body { font-size: 20px; }
+      .note { font-size: 18px; fill: #334155; }
+      .box { fill: #fff; stroke: #334155; stroke-width: 2.5; }
+      .head { fill: #eaf0f7; stroke: #334155; stroke-width: 2.5; }
+      .divider, .relation { stroke: #334155; stroke-width: 2.5; fill: none; }
+    </style>
+    <marker id="inheritance" markerWidth="20" markerHeight="18" refX="10" refY="1" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 10 0 L 19 16 L 1 16 Z" fill="#fff" stroke="#334155" stroke-width="2"/>
+    </marker>
+    <marker id="dependency" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#334155" stroke-width="2"/>
+    </marker>
+  </defs>
+  <rect width="2200" height="1700" fill="#fff"/>
+  <text x="60" y="52" class="title">青青草原生态系统 · UML 类图</text>
+  <text x="62" y="82" class="subtitle">按当前类声明整理：继承、组合与生物对象管理</text>
+
+  <!-- Ecosystem -->
+  <g>
+    <rect x="60" y="110" width="650" height="720" class="box"/>
+    <rect x="60" y="110" width="650" height="58" class="head"/>
+    <text x="80" y="149" class="class-title">Ecosystem</text>
+    <line x1="60" y1="168" x2="710" y2="168" class="divider"/>
+    <text x="80" y="201" class="body">- organisms: Organism*[MaxOrganisms]</text>
+    <text x="80" y="230" class="body">- grassByPosition: Grass*[GridSize][GridSize]</text>
+    <text x="80" y="259" class="body">- count, month: int</text>
+    <text x="80" y="288" class="body">- nextWolfId, nextSheepId: int</text>
+    <text x="80" y="317" class="body">- initialized: bool</text>
+    <line x1="60" y1="338" x2="710" y2="338" class="divider"/>
+    <text x="80" y="371" class="body">+ Initialize(wolfCount, sheepCount)</text>
+    <text x="80" y="400" class="body">+ Clear() / RunMonths(duration)</text>
+    <text x="80" y="429" class="body">+ PrintStatus(includeGrass) const</text>
+    <text x="80" y="458" class="body">+ Add(Organism*): void</text>
+    <text x="80" y="487" class="body">+ HasRoom(Species) const: bool</text>
+    <text x="80" y="516" class="body">+ RemoveDead() / GetStoredCount() const</text>
+    <text x="80" y="545" class="body">+ GetAliveCount(Species) const: int</text>
+    <text x="80" y="574" class="body">+ GetTotalGrass() const: int</text>
+    <text x="80" y="603" class="body">+ GetOrganismAt(index) const</text>
+    <text x="80" y="632" class="body">+ FindNearest(Position, Species)</text>
+    <text x="80" y="661" class="body">+ GetGrassAt(Position): Grass*</text>
+    <text x="80" y="690" class="body">- Act(Species) / Breed()</text>
+  </g>
+
+  <!-- Organism -->
+  <g>
+    <rect x="820" y="110" width="600" height="320" class="box"/>
+    <rect x="820" y="110" width="600" height="58" class="head"/>
+    <text x="840" y="149" class="class-title">«abstract» Organism</text>
+    <line x1="820" y1="168" x2="1420" y2="168" class="divider"/>
+    <text x="840" y="201" class="body"># position: Position</text>
+    <text x="840" y="230" class="body"># alive: bool</text>
+    <line x1="820" y1="251" x2="1420" y2="251" class="divider"/>
+    <text x="840" y="284" class="body">+ GetSpecies() const = 0</text>
+    <text x="840" y="313" class="body">+ Grow() = 0</text>
+    <text x="840" y="342" class="body">+ PrintStatus() const = 0</text>
+    <text x="840" y="371" class="body">+ IsAlive() const</text>
+    <text x="840" y="400" class="body">+ GetPosition() const: Position</text>
+  </g>
+
+  <!-- Position -->
+  <g>
+    <rect x="1570" y="110" width="560" height="290" class="box"/>
+    <rect x="1570" y="110" width="560" height="58" class="head"/>
+    <text x="1590" y="149" class="class-title">Position</text>
+    <line x1="1570" y1="168" x2="2130" y2="168" class="divider"/>
+    <text x="1590" y="201" class="body">- x, y: int</text>
+    <line x1="1570" y1="222" x2="2130" y2="222" class="divider"/>
+    <text x="1590" y="255" class="body">+ Move(int, int)</text>
+    <text x="1590" y="284" class="body">+ DistanceTo(Position) const</text>
+    <text x="1590" y="313" class="body">+ GetCoordinates(int&amp;, int&amp;) const</text>
+  </g>
+
+  <!-- Animal -->
+  <g>
+    <rect x="820" y="640" width="600" height="480" class="box"/>
+    <rect x="820" y="640" width="600" height="58" class="head"/>
+    <text x="840" y="679" class="class-title">«abstract» Animal</text>
+    <line x1="820" y1="698" x2="1420" y2="698" class="divider"/>
+    <text x="840" y="731" class="body"># name: string</text>
+    <text x="840" y="760" class="body"># maxAge, matureAge: int</text>
+    <text x="840" y="789" class="body"># breedInterval, breedCooldown: int</text>
+    <text x="840" y="818" class="body"># sex: bool</text>
+    <text x="840" y="847" class="body"># age, health, satiety: int</text>
+    <line x1="820" y1="868" x2="1420" y2="868" class="divider"/>
+    <text x="840" y="901" class="body">+ Grow() override</text>
+    <text x="840" y="930" class="body">+ Act(Ecosystem&amp;) = 0</text>
+    <text x="840" y="959" class="body">+ Forage(Organism&amp;): bool = 0</text>
+    <text x="840" y="988" class="body">+ BreedWith(Animal&amp;, string) = 0</text>
+    <text x="840" y="1017" class="body">+ Move(int, int) / Eat(int)</text>
+    <text x="840" y="1046" class="body">+ CanBreedWith(Animal&amp;) const</text>
+    <text x="840" y="1075" class="body">+ GetName() const / GetAge() const</text>
+    <text x="840" y="1104" class="body"># PrintAnimalStatus(string) const</text>
+  </g>
+
+  <!-- Wolf -->
+  <g>
+    <rect x="70" y="1320" width="600" height="280" class="box"/>
+    <rect x="70" y="1320" width="600" height="58" class="head"/>
+    <text x="90" y="1359" class="class-title">Wolf</text>
+    <line x1="70" y1="1378" x2="670" y2="1378" class="divider"/>
+    <line x1="70" y1="1400" x2="670" y2="1400" class="divider"/>
+    <text x="90" y="1433" class="body">+ Forage(Organism&amp;) override</text>
+    <text x="90" y="1462" class="body">+ GetSpecies() / Act(Ecosystem&amp;) override</text>
+    <text x="90" y="1491" class="body">+ BreedWith(Animal&amp;, string) override</text>
+    <text x="90" y="1520" class="body">+ PrintStatus() const override</text>
+  </g>
+
+  <!-- Sheep -->
+  <g>
+    <rect x="740" y="1320" width="650" height="340" class="box"/>
+    <rect x="740" y="1320" width="650" height="58" class="head"/>
+    <text x="760" y="1359" class="class-title">Sheep</text>
+    <line x1="740" y1="1378" x2="1390" y2="1378" class="divider"/>
+    <text x="760" y="1411" class="body">- nutrition: int</text>
+    <line x1="740" y1="1432" x2="1390" y2="1432" class="divider"/>
+    <text x="760" y="1465" class="body">+ BeHunted() / Escape(Position&amp;)</text>
+    <text x="760" y="1494" class="body">+ Forage(Organism&amp;) override</text>
+    <text x="760" y="1523" class="body">+ GetSpecies() / Act(Ecosystem&amp;) override</text>
+    <text x="760" y="1552" class="body">+ BreedWith(Animal&amp;, string) override</text>
+    <text x="760" y="1581" class="body">+ GetNutrition() const</text>
+    <text x="760" y="1610" class="body">+ PrintStatus() const override</text>
+  </g>
+
+  <!-- Grass -->
+  <g>
+    <rect x="1570" y="640" width="600" height="310" class="box"/>
+    <rect x="1570" y="640" width="600" height="58" class="head"/>
+    <text x="1590" y="679" class="class-title">Grass</text>
+    <line x1="1570" y1="698" x2="2170" y2="698" class="divider"/>
+    <text x="1590" y="731" class="body">- amount: int</text>
+    <line x1="1570" y1="752" x2="2170" y2="752" class="divider"/>
+    <text x="1590" y="785" class="body">+ GetSpecies() / Grow() override</text>
+    <text x="1590" y="814" class="body">+ PrintStatus() const override</text>
+    <text x="1590" y="843" class="body">+ GetAmount() const</text>
+    <text x="1590" y="872" class="body">+ Consume(int)</text>
+  </g>
+
+  <!-- Composition: Ecosystem owns organisms; Organism contains Position by value. -->
+  <path d="M 710 400 L 820 400" class="relation"/>
+  <path d="M 710 400 L 725 389 L 740 400 L 725 411 Z" fill="#334155"/>
+  <text x="682" y="378" class="note">1</text>
+  <text x="773" y="378" class="note">0..*</text>
+  <path d="M 1420 285 L 1570 285" class="relation"/>
+  <path d="M 1420 285 L 1435 274 L 1450 285 L 1435 296 Z" fill="#334155"/>
+  <text x="1400" y="263" class="note">1</text>
+  <text x="1550" y="263" class="note">1</text>
+
+  <!-- Generalization trees: child lines join before the hollow arrow reaches the base. -->
+  <path d="M 1120 640 L 1120 560" class="relation"/>
+  <path d="M 1870 640 L 1870 560" class="relation"/>
+  <path d="M 1120 560 L 1870 560" class="relation"/>
+  <path d="M 1120 560 L 1120 430" class="relation" marker-end="url(#inheritance)"/>
+
+  <path d="M 370 1320 L 370 1230" class="relation"/>
+  <path d="M 1065 1320 L 1065 1230" class="relation"/>
+  <path d="M 370 1230 L 1120 1230" class="relation"/>
+  <path d="M 1120 1230 L 1120 1120" class="relation" marker-end="url(#inheritance)"/>
+
+  <!-- Dashed dependencies use open arrows and travel through the gaps between boxes. -->
+  <path d="M 820 810 L 710 810" class="relation" stroke-dasharray="9 7" marker-end="url(#dependency)"/>
+  <text x="728" y="798" class="note">Act</text>
+  <path d="M 670 1460 L 740 1460" class="relation" stroke-dasharray="9 7" marker-end="url(#dependency)"/>
+  <path d="M 1390 1490 L 1475 1490 L 1475 900 L 1570 900" class="relation" stroke-dasharray="9 7" marker-end="url(#dependency)"/>
+
+  <text x="60" y="1725" class="note">UML 可见性：+ public　# protected　- private　|　实心菱形表示组合，空心三角表示继承，虚线开放箭头表示依赖</text>
+</svg>

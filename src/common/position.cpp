@@ -3,28 +3,27 @@
 #include <algorithm>
 #include <cstdlib>
 
-Position::Position()
-    : x(0), y(0) {
+Position::Position(int x, int y)
+    : x(std::max(0, std::min(SimulationRules::GridMaxCoordinate, x))),
+      y(std::max(0, std::min(SimulationRules::GridMaxCoordinate, y))) {
 }
 
-Position::Position(int positionX, int positionY) {
-    SetPosition(positionX, positionY);
+int Position::DistanceTo(const Position& otherPosition) const {
+    const int gridSize = SimulationRules::GridSize;
+    const int directX = std::abs(x - otherPosition.x);
+    const int directY = std::abs(y - otherPosition.y);
+    const int wrappedX = gridSize - directX;
+    const int wrappedY = gridSize - directY;
+    return std::min(directX, wrappedX) + std::min(directY, wrappedY);
 }
 
 void Position::Move(int dx, int dy) {
-    SetPosition(x + dx, y + dy);
+    const int gridSize = SimulationRules::GridSize;
+    x = ((x + dx) % gridSize + gridSize) % gridSize;
+    y = ((y + dy) % gridSize + gridSize) % gridSize;
 }
 
-void Position::SetPosition(int newX, int newY) {
-    x = std::max(0, std::min(SimulationRules::GridMaxCoordinate, newX));
-    y = std::max(0, std::min(SimulationRules::GridMaxCoordinate, newY));
-}
-
-int Position::DistanceTo(const Position& other) const {
-    return std::abs(x - other.x) + std::abs(y - other.y);
-}
-
-void Position::GetPosition(int& currentX, int& currentY) const {
+void Position::GetCoordinates(int& currentX, int& currentY) const {
     currentX = x;
     currentY = y;
 }

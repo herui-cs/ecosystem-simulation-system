@@ -14,7 +14,10 @@ inline constexpr int MoveSatietyCost = 5;
 inline constexpr int MonthlySatietyCost = 10;
 inline constexpr int StarvationThreshold = 20;
 inline constexpr int StarvationDamage = 25;
-inline constexpr int GrassNutrition = 20;
+inline constexpr int MaxGrassPerMeal = 20;
+inline constexpr int GrassCapacity = 100;
+inline constexpr int GrassGrowth = 15;
+inline constexpr int GrassPatchCount = GridSize * GridSize;
 
 // 捕食与逃脱。
 inline constexpr int HuntDistance = 2;
@@ -33,6 +36,7 @@ inline constexpr int SheepBreedInterval = 6;
 inline constexpr int BreedDistance = 2;
 
 inline constexpr int MaxAnimals = 1000;
+inline constexpr int MaxOrganisms = 2 * MaxAnimals + GrassPatchCount;
 inline constexpr int MaxRunMonths = 1200;
 
 }
