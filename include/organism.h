@@ -21,6 +21,8 @@ protected:
     bool alive;
 
     Organism(int positionX, int positionY);
+    Organism(const Organism&) = default;
+    Organism& operator=(const Organism&) = default;
     void PrintOrganismStatus(const std::string& organismType) const;
 };
 

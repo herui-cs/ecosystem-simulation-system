@@ -19,8 +19,7 @@ void Grass::Grow() {
 
 void Grass::PrintStatus() const {
     PrintOrganismStatus("草地");
-    std::cout << " | 草量：" << std::right << std::setw(3) << amount
-              << " | " << (alive ? "存活" : "死亡") << '\n';
+    std::cout << " | 草量：" << std::right << std::setw(3) << amount << '\n';
 }
 
 int Grass::GetAmount() const {

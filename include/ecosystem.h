@@ -3,13 +3,14 @@
 
 #include "common/simulation_rules.h"
 #include "organism.h"
+#include <memory>
+#include <vector>
 
 class Grass;
 
 class Ecosystem {
 public:
     Ecosystem();
-    ~Ecosystem();
     Ecosystem(const Ecosystem&) = delete;
     Ecosystem& operator=(const Ecosystem&) = delete;
 
@@ -32,9 +33,8 @@ public:
     Organism* FindNearest(const Position& position, Species species);
 
 private:
-    Organism* organisms[SimulationRules::MaxOrganisms]{};
+    std::vector<std::unique_ptr<Organism>> organisms;
     Grass* grassByPosition[SimulationRules::GridSize][SimulationRules::GridSize]{};
-    int count;
     int month;
     int nextWolfId;
     int nextSheepId;

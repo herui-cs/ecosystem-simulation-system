@@ -28,9 +28,9 @@
     <rect x="60" y="110" width="650" height="58" class="head"/>
     <text x="80" y="149" class="class-title">Ecosystem</text>
     <line x1="60" y1="168" x2="710" y2="168" class="divider"/>
-    <text x="80" y="201" class="body">- organisms: Organism*[MaxOrganisms]</text>
+    <text x="80" y="201" class="body">- organisms: std::vector&lt;std::unique_ptr&lt;Organism&gt;&gt;</text>
     <text x="80" y="230" class="body">- grassByPosition: Grass*[GridSize][GridSize]</text>
-    <text x="80" y="259" class="body">- count, month: int</text>
+    <text x="80" y="259" class="body">- month: int</text>
     <text x="80" y="288" class="body">- nextWolfId, nextSheepId: int</text>
     <text x="80" y="317" class="body">- initialized: bool</text>
     <line x1="60" y1="338" x2="710" y2="338" class="divider"/>
